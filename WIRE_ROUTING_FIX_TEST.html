@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Wire Routing Fix Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 { color: #2196F3; }
+        h2 { color: #4CAF50; }
+        .status { 
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        ol { line-height: 2; }
+        .fix-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h1>🔧 Wire Routing Fix Applied</h1>
+        <div class="status success">
+            ✅ Critical Bug Fixed: isObstacle() now respects excluded components
+        </div>
+
+        <h2>What Was Wrong:</h2>
+        <div class="fix-details">
+            <p>The <code>isObstacle()</code> function was checking against a pre-built obstacle map that included <strong>ALL components</strong>, including the source and destination components of the wire being routed.</p>
+            <p>This meant wires couldn't exit their own components, causing routing failures.</p>
+        </div>
+
+        <h2>What Was Fixed:</h2>
+        <div class="fix-details">
+            <p><code>isObstacle()</code> now:</p>
+            <ul>
+                <li>Checks components <strong>individually</strong> at routing time</li>
+                <li><strong>Skips excluded components</strong> (source & destination)</li>
+                <li>Properly applies clearance margins</li>
+                <li>Allows wires to connect to their terminals</li>
+            </ul>
+        </div>
+
+        <h2>How to Test:</h2>
+        <div class="status info">
+            <ol>
+                <li><strong>Clear browser cache:</strong> Ctrl+Shift+Delete → Clear cached files</li>
+                <li><strong>Reload:</strong> Close and reopen the simulator tab</li>
+                <li><strong>Load example:</strong> Select "VFD Motor Control System"</li>
+                <li><strong>Verify:</strong> 
+                    <ul>
+                        <li>Wires should be <span style="color: #0066cc;"><strong>BLUE</strong></span> (not orange)</li>
+                        <li>Wires route cleanly around MCBs and other components</li>
+                        <li>All connections complete (no broken wires)</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h2>Check Console:</h2>
+        <div class="status warning">
+            <p>Press <strong>F12</strong> to open Developer Tools, then check Console for:</p>
+            <ul>
+                <li><code>[WireRouter] Building obstacle map for X components</code></li>
+                <li><code>Wire wire_xxx: route calculated with X points</code></li>
+                <li><code>[WireRouter] A* routing from...</code></li>
+            </ul>
+            <p>If you don't see these messages, the changes didn't load properly.</p>
+        </div>
+
+        <h2>File Modified:</h2>
+        <p><code>modules/core/WireRouter.js</code> - Function: <code>isObstacle(point)</code></p>
+        <p>Lines: 546-576</p>
+    </div>
+
+    <div class="test-card">
+        <h2>🎯 Expected Results:</h2>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="background: #f8f9fa;">
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Aspect</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Before Fix</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">After Fix</th>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">Wire Color</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6; color: #FF9800;"><strong>🟧 Orange (routing issues)</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6; color: #0066cc;"><strong>🟦 Blue (clean routing)</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">Wire Path</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">Passes through components</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">Routes around components</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">Wire Style</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">Dashed (indicates problems)</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">Solid (clean)</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px;">Connections</td>
+                <td style="padding: 10px;">Some missing/incomplete</td>
+                <td style="padding: 10px;">All complete</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="test-card" style="background: #e3f2fd;">
+        <h2>🚀 Next Steps if Still Not Working:</h2>
+        <ol>
+            <li>Try <strong>Incognito/Private browsing mode</strong></li>
+            <li>Check if <code>WireRouter.js</code> has the updated code</li>
+            <li>Look for JavaScript errors in console (red text)</li>
+            <li>Share console logs for further debugging</li>
+        </ol>
+    </div>
+
+    <div style="text-align: center; color: #666; margin-top: 30px;">
+        <p>Last Updated: 2025-12-11 | Fix Version: 2.0</p>
+    </div>
+</body>
+</html>

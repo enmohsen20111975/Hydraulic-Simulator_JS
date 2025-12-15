@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Circuit Simulator | Professional Hydraulic System Design & Analysis</title>
+    <meta name="description" content="Design and analyze hydraulic circuits with professional tools for pressure, flow, and power analysis">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23007acc' d='M32 6c8 12 18 20 18 30 0 9.94-8.06 18-18 18S14 45.94 14 36c0-10 10-18 18-30z'/%3E%3C/svg%3E">
+</head>
+<body class="light-theme">
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="app-title">
+                    <i class="fas fa-water"></i>
+                    Hydraulic Circuit Simulator
+                </h1>
+            </div>
+            <div class="header-center" id="toolbar">
+                <!-- Toolbar will be populated by UIModule -->
+            </div>
+            <div class="header-right">
+                <select id="componentLibrary" class="standard-select" title="Component Library" style="margin-right: 10px; padding: 5px; border-radius: 4px; font-weight: bold;">
+                    <option value="hydraulic" selected>💧 Hydraulic Components</option>
+                    <option value="pneumatic">🌬️ Pneumatic Components</option>
+                </select>
+                <select id="exampleCircuits" class="standard-select" title="Load Example Circuit" style="margin-right: 10px; padding: 5px; border-radius: 4px;">
+                    <option value="">📚 Example Systems</option>
+                </select>
+                <select id="symbolStandard" class="standard-select" title="Symbol Standard" style="margin-right: 10px; padding: 5px; border-radius: 4px;">
+                    <option value="IEC">IEC</option>
+                    <option value="ANSI">ANSI</option>
+                </select>
+                <button id="btnSave" class="icon-btn" title="Save Circuit (Ctrl+S)">
+                    <i class="fas fa-download"></i> Save
+                </button>
+                <button id="btnLoad" class="icon-btn" title="Load Circuit (Ctrl+O)">
+                    <i class="fas fa-upload"></i> Load
+                </button>
+                <button id="btnCircuitAnalysis" class="icon-btn" title="Circuit Analysis Results" onclick="window.circuitAnalysisPanel?.toggle()">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+                <button id="btnRunAnalysis" class="icon-btn" title="Run Circuit Analysis">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button id="btnSimulationToggle" class="icon-btn" title="Start/Stop Simulation">
+                    <i class="fas fa-power-off"></i>
+                </button>
+                <button id="btnTheme" class="icon-btn" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="btnHelp" class="icon-btn" title="Help">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar - Component Panel -->
+            <aside class="sidebar left-sidebar" id="componentPanel">
+                <!-- Component palette will be populated by UIModule -->
+            </aside>
+
+            <!-- Center - Canvas Area -->
+            <main class="canvas-area">
+                <div class="canvas-container" id="canvasContainer">
+                    <canvas id="mainCanvas"></canvas>
+                </div>
+                <div class="canvas-info">
+                    <span id="zoomLevel">Zoom: 100%</span>
+                    <span id="canvasPos">Position: 0, 0</span>
+                </div>
+            </main>
+
+            <!-- Right Sidebar - Properties & Analysis -->
+            <aside class="sidebar right-sidebar">
+                <div id="propertiesPanel" class="panel">
+                    <!-- Properties panel will be populated by UIModule -->
+                </div>
+                <div id="analysisPanel" class="panel">
+                    <!-- Analysis panel will be populated by UIModule -->
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Welcome Modal / Landing Page - DISABLED -->
+    <div id="welcomeModal" class="modal" style="display: none !important;">
+        <div class="modal-content">
+            <h2><i class="fas fa-tint"></i> Hydraulic Circuit Simulator</h2>
+            <p>Professional hydraulic system design and analysis tool for engineers</p>
+            
+            <div class="welcome-info">
+                <div class="info-section">
+                    <h3><i class="fas fa-rocket"></i> Getting Started</h3>
+                    <ul>
+                        <li>Select hydraulic components from the left panel</li>
+                        <li>Click to place them on the canvas</li>
+                        <li>Hover near terminals, click to connect pipes</li>
+                        <li>Configure component properties</li>
+                        <li>Design complete hydraulic systems</li>
+                    </ul>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-keyboard"></i> Quick Keys</h3>
+                    <ul>
+                        <li><kbd>V</kbd> Selection Tool</li>
+                        <li><kbd>W</kbd> Wire Tool</li>
+                        <li><kbd>H</kbd> Pan Tool</li>
+                        <li><kbd>Del</kbd> Delete</li>
+                        <li><kbd>Ctrl+Z</kbd> Undo</li>
+                        <li><kbd>Ctrl+Y</kbd> Redo</li>
+                        <li><kbd>Ctrl+S</kbd> Save</li>
+                        <li><kbd>Ctrl+O</kbd> Load</li>
+                    </ul>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-star"></i> Features</h3>
+                    <ul>
+                        <li>Hydraulic pumps, motors, cylinders & valves</li>
+                        <li>ISO 1219-1 standard symbols</li>
+                        <li>Auto-connect pipe routing</li>
+                        <li>Component rotation & properties</li>
+                        <li>Dark/Light theme support</li>
+                        <li>Save/Load hydraulic systems</li>
+                    </ul>
+                </div>
+            </div>
+            <button id="btnCloseWelcome" class="primary-btn">🚀 Start Designing</button>
+        </div>
+    </div>
+
+    <!-- Hydraulic-only: no external electrical symbol libraries loaded -->
+
+    <!-- Main Application -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

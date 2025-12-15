@@ -1,0 +1,31 @@
+{
+  "name": "electrical-circuit-simulator",
+  "version": "1.0.0",
+  "description": "Professional electrical circuit simulator with DC/AC analysis capabilities",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000 -c-1"
+  },
+  "keywords": [
+    "electrical",
+    "circuit",
+    "simulator",
+    "analysis",
+    "electronics",
+    "dc-analysis",
+    "ac-analysis",
+    "circuit-design"
+  ],
+  "author": "SmartEducation",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/electrical-circuit-simulator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/electrical-circuit-simulator/issues"
+  },
+  "homepage": "https://github.com/yourusername/electrical-circuit-simulator#readme"
+}
